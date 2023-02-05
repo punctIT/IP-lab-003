@@ -16,7 +16,24 @@ KEY_TO_DIR = {
 
 
 def random_food(height, width):
+    # stay inside the border
     return (random.randint(1, height - 2), random.randint(1, width - 2))
+
+
+def hits_wall(cell, height, width):
+    y, x = cell
+    return y <= 0 or y >= height - 1 or x <= 0 or x >= width - 1
+
+
+def game_over(stdscr, score):
+    height, width = stdscr.getmaxyx()
+    message = f"GAME OVER - score: {score}"
+    hint = "press any key to exit"
+    stdscr.timeout(-1)
+    stdscr.addstr(height // 2, (width - len(message)) // 2, message)
+    stdscr.addstr(height // 2 + 1, (width - len(hint)) // 2, hint)
+    stdscr.refresh()
+    stdscr.getch()
 
 
 def main(stdscr):
@@ -43,6 +60,9 @@ def main(stdscr):
 
         head_y, head_x = snake[0]
         new_head = (head_y + direction[0], head_x + direction[1])
+        # the tail moves away this tick, so it does not count
+        if hits_wall(new_head, height, width) or new_head in snake[:-1]:
+            break
         snake.insert(0, new_head)
 
         if new_head == food:
@@ -52,11 +72,14 @@ def main(stdscr):
             snake.pop()
 
         stdscr.clear()
+        stdscr.border()
         stdscr.addstr(0, 2, f" Score: {score} ")
         stdscr.addch(food[0], food[1], "*")
         for seg_y, seg_x in snake:
             stdscr.addch(seg_y, seg_x, "#")
         stdscr.refresh()
+
+    game_over(stdscr, score)
 
 
 if __name__ == "__main__":

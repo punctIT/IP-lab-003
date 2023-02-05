@@ -3,7 +3,8 @@
 A small Snake game that runs in the terminal, written in Python with
 `curses`.
 
-Early prototype: the snake moves around, nothing else yet.
+Early prototype: eat the food (`*`) to grow. Hitting a wall or your
+own tail ends the game.
 
 ## Running
 
