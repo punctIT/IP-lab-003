@@ -3,13 +3,15 @@
 A small Snake game that runs in the terminal, written in Python with
 `curses`.
 
-Early prototype: eat the food (`*`) to grow. Hitting a wall or your
-own tail ends the game.
+Eat the food (`*`) to grow. Hitting a wall or your own tail ends the
+game.
 
 ## Running
 
+From the root of the repository:
+
 ```
-python snake.py
+python -m snake_game
 ```
 
 Use the arrow keys to steer and `q` to quit.

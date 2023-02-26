@@ -4,5 +4,5 @@
 - [x] Food and growing
 - [x] Score
 - [x] Game over when hitting a wall or itself
-- [ ] Split the code into modules
+- [x] Split the code into modules
 - [ ] Tests
