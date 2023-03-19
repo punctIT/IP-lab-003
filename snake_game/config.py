@@ -1,0 +1,15 @@
+"""Settings for the game, in one place."""
+
+# Delay between two game ticks, in milliseconds.
+TICK_MS = 120
+
+# Length of the snake at the start of a round.
+START_LENGTH = 3
+
+# Points for each piece of food.
+POINTS_PER_FOOD = 10
+
+# Characters used to draw the board.
+SNAKE_HEAD = "@"
+SNAKE_BODY = "o"
+FOOD = "*"

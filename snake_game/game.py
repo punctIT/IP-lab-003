@@ -1,6 +1,7 @@
 """Curses game loop and drawing."""
 import curses
 
+from . import config
 from .food import spawn_food
 from .snake import DOWN, LEFT, RIGHT, UP, Snake
 
@@ -21,9 +22,10 @@ def draw(stdscr, snake, food, score):
     stdscr.erase()
     stdscr.border()
     stdscr.addstr(0, 2, f" Score: {score} ")
-    stdscr.addch(food[0], food[1], "*")
-    for y, x in snake.body:
-        stdscr.addch(y, x, "#")
+    stdscr.addch(food[0], food[1], config.FOOD)
+    for y, x in snake.body[1:]:
+        stdscr.addch(y, x, config.SNAKE_BODY)
+    stdscr.addch(snake.head[0], snake.head[1], config.SNAKE_HEAD)
     stdscr.refresh()
 
 
@@ -40,10 +42,10 @@ def game_over(stdscr, score):
 
 def run(stdscr):
     curses.curs_set(0)
-    stdscr.timeout(120)
+    stdscr.timeout(config.TICK_MS)
 
     height, width = stdscr.getmaxyx()
-    snake = Snake((height // 2, width // 2))
+    snake = Snake((height // 2, width // 2), length=config.START_LENGTH)
     food = spawn_food(height, width)
     score = 0
 
@@ -60,7 +62,7 @@ def run(stdscr):
 
         if snake.head == food:
             snake.grow()
-            score += 1
+            score += config.POINTS_PER_FOOD
             food = spawn_food(height, width)
 
         draw(stdscr, snake, food, score)
