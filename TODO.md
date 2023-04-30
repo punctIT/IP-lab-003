@@ -5,4 +5,5 @@
 - [x] Score
 - [x] Game over when hitting a wall or itself
 - [x] Split the code into modules
-- [ ] Tests
+- [x] Tests for the snake
+- [ ] Tests for food placement

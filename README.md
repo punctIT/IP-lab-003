@@ -28,3 +28,12 @@ python -m snake_game
 ```
 
 Use the arrow keys to steer and `q` to quit.
+
+## Tests
+
+The game rules are tested with the standard `unittest` module, no
+extra packages needed:
+
+```
+python -m unittest -v
+```
