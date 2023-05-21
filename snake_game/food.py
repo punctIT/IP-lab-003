@@ -1,6 +1,25 @@
-"""Placing food on the board."""
-from .utils import random_cell
+"""Placing food on free cells of the board."""
+import random
 
 
-def spawn_food(height, width):
-    return random_cell(height, width)
+def free_cells(height, width, occupied):
+    """All cells inside the border that are not in ``occupied``."""
+    taken = set(occupied)
+    return [
+        (y, x)
+        for y in range(1, height - 1)
+        for x in range(1, width - 1)
+        if (y, x) not in taken
+    ]
+
+
+def spawn_food(height, width, occupied, rng=random):
+    """Pick a random free cell for the next piece of food.
+
+    Returns None when there is no free cell left, i.e. the snake fills
+    the whole board.
+    """
+    cells = free_cells(height, width, occupied)
+    if not cells:
+        return None
+    return rng.choice(cells)

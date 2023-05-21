@@ -6,4 +6,4 @@
 - [x] Game over when hitting a wall or itself
 - [x] Split the code into modules
 - [x] Tests for the snake
-- [ ] Tests for food placement
+- [x] Tests for food placement

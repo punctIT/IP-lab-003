@@ -46,7 +46,7 @@ def run(stdscr):
 
     height, width = stdscr.getmaxyx()
     snake = Snake((height // 2, width // 2), length=config.START_LENGTH)
-    food = spawn_food(height, width)
+    food = spawn_food(height, width, snake.body)
     score = 0
 
     while True:
@@ -63,7 +63,9 @@ def run(stdscr):
         if snake.head == food:
             snake.grow()
             score += config.POINTS_PER_FOOD
-            food = spawn_food(height, width)
+            food = spawn_food(height, width, snake.body)
+            if food is None:  # the snake fills the whole board
+                break
 
         draw(stdscr, snake, food, score)
 
