@@ -13,3 +13,8 @@ POINTS_PER_FOOD = 10
 SNAKE_HEAD = "@"
 SNAKE_BODY = "o"
 FOOD = "*"
+
+# Keys, besides the arrow keys and WASD.
+KEY_QUIT = ord("q")
+KEY_PAUSE = ord("p")
+KEY_RESTART = ord("r")

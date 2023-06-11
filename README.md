@@ -27,7 +27,14 @@ From the root of the repository:
 python -m snake_game
 ```
 
-Use the arrow keys to steer and `q` to quit.
+## Controls
+
+| Key                      | Action                              |
+| ------------------------ | ----------------------------------- |
+| arrow keys / `w a s d`   | steer the snake                     |
+| `p`                      | pause / resume                      |
+| `r`                      | play again (on the game over screen) |
+| `q`                      | quit                                |
 
 ## Tests
 
