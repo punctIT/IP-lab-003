@@ -1,7 +1,7 @@
 """Curses game loop and drawing."""
 import curses
 
-from . import config
+from . import config, highscore
 from .food import spawn_food
 from .snake import DOWN, LEFT, RIGHT, UP, Snake
 
@@ -27,10 +27,10 @@ def center(stdscr, y, text, attr=0):
     stdscr.addstr(y, max(0, (width - len(text)) // 2), text, attr)
 
 
-def draw(stdscr, snake, food, score, paused=False):
+def draw(stdscr, snake, food, score, best, paused=False):
     stdscr.erase()
     stdscr.border()
-    stdscr.addstr(0, 2, f" Score: {score} ")
+    stdscr.addstr(0, 2, f" Score: {score}  Best: {max(score, best)} ")
     stdscr.addch(food[0], food[1], config.FOOD)
     for y, x in snake.body[1:]:
         stdscr.addch(y, x, config.SNAKE_BODY)
@@ -41,7 +41,7 @@ def draw(stdscr, snake, food, score, paused=False):
     stdscr.refresh()
 
 
-def play_round(stdscr):
+def play_round(stdscr, best):
     """Play a single round. Return the score, or None if the player quit."""
     height, width = stdscr.getmaxyx()
     snake = Snake((height // 2, width // 2), length=config.START_LENGTH)
@@ -69,13 +69,15 @@ def play_round(stdscr):
                 if food is None:  # the snake fills the whole board
                     return score
 
-        draw(stdscr, snake, food, score, paused)
+        draw(stdscr, snake, food, score, best, paused)
 
 
-def game_over(stdscr, score):
+def game_over(stdscr, score, new_record):
     """Show the final score. Return True if the player wants another round."""
     height, _ = stdscr.getmaxyx()
     center(stdscr, height // 2 - 1, f" GAME OVER - score: {score} ")
+    if new_record:
+        center(stdscr, height // 2, " New high score! ", curses.A_BOLD)
     center(stdscr, height // 2 + 1, " r: play again   q: quit ")
     stdscr.refresh()
     stdscr.timeout(-1)
@@ -89,8 +91,13 @@ def game_over(stdscr, score):
 
 def run(stdscr):
     curses.curs_set(0)
+    best = highscore.load()
     while True:
         stdscr.timeout(config.TICK_MS)
-        score = play_round(stdscr)
-        if score is None or not game_over(stdscr, score):
+        score = play_round(stdscr, best)
+        if score is None:
+            return
+        new_record = score > best
+        best = highscore.save(score)
+        if not game_over(stdscr, score, new_record):
             return

@@ -36,6 +36,12 @@ python -m snake_game
 | `r`                      | play again (on the game over screen) |
 | `q`                      | quit                                |
 
+## High score
+
+The best score is saved in `~/.snake_cli_highscore`. Set the
+`SNAKE_CLI_HIGHSCORE` environment variable to use another file, or
+delete the file to start over.
+
 ## Tests
 
 The game rules are tested with the standard `unittest` module, no
