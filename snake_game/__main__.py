@@ -1,6 +1,4 @@
 """Allow running the game with ``python -m snake_game``."""
-import curses
+from .cli import main
 
-from .game import run
-
-curses.wrapper(run)
+main()

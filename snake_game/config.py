@@ -1,7 +1,11 @@
 """Settings for the game, in one place."""
 
-# Delay between two game ticks, in milliseconds.
-TICK_MS = 120
+# Delay between two game ticks in milliseconds, per difficulty level.
+DIFFICULTIES = {
+    "easy": 160,
+    "normal": 110,
+    "hard": 70,
+}
 
 # Length of the snake at the start of a round.
 START_LENGTH = 3

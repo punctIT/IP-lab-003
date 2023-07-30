@@ -24,8 +24,16 @@ already part of Python.
 From the root of the repository:
 
 ```
-python -m snake_game
+python -m snake_game [options]
 ```
+
+| Option                 | Description                            |
+| ---------------------- | -------------------------------------- |
+| `-d`, `--difficulty`   | `easy`, `normal` (default) or `hard`   |
+| `--version`            | print the version and exit             |
+| `-h`, `--help`         | list all options                       |
+
+For example `python -m snake_game -d hard`.
 
 ## Controls
 

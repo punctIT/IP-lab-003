@@ -9,6 +9,6 @@
 - [x] Tests for food placement
 - [x] Pause and restart
 - [x] Keep a high score between runs
-- [ ] Difficulty levels
+- [x] Difficulty levels
 - [ ] Colors
 - [ ] Mode where the snake goes through the walls

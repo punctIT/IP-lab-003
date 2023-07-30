@@ -89,11 +89,11 @@ def game_over(stdscr, score, new_record):
             return False
 
 
-def run(stdscr):
+def run(stdscr, tick_ms):
     curses.curs_set(0)
     best = highscore.load()
     while True:
-        stdscr.timeout(config.TICK_MS)
+        stdscr.timeout(tick_ms)
         score = play_round(stdscr, best)
         if score is None:
             return
