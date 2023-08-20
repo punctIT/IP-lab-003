@@ -10,5 +10,5 @@
 - [x] Pause and restart
 - [x] Keep a high score between runs
 - [x] Difficulty levels
-- [ ] Colors
+- [x] Colors
 - [ ] Mode where the snake goes through the walls

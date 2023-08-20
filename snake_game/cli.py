@@ -3,7 +3,7 @@ import argparse
 import curses
 
 from . import __version__, config
-from .game import run
+from .app import run
 
 
 def parse_args(argv=None):
