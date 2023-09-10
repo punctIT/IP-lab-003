@@ -1,8 +1,11 @@
 """Placing food on free cells of the board."""
 import random
+from typing import Iterable, List, Optional
+
+from .snake import Point
 
 
-def free_cells(height, width, occupied):
+def free_cells(height: int, width: int, occupied: Iterable[Point]) -> List[Point]:
     """All cells inside the border that are not in ``occupied``."""
     taken = set(occupied)
     return [
@@ -13,7 +16,9 @@ def free_cells(height, width, occupied):
     ]
 
 
-def spawn_food(height, width, occupied, rng=random):
+def spawn_food(
+    height: int, width: int, occupied: Iterable[Point], rng=random
+) -> Optional[Point]:
     """Pick a random free cell for the next piece of food.
 
     Returns None when there is no free cell left, i.e. the snake fills
