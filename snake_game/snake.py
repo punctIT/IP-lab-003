@@ -1,5 +1,5 @@
 """The snake: its body, direction and growth."""
-from typing import List, Tuple
+from typing import List, Optional, Tuple
 
 Point = Tuple[int, int]
 
@@ -36,8 +36,9 @@ class Snake:
     def next_head(self) -> Point:
         return add(self.head, self.direction)
 
-    def move(self) -> None:
-        self.body.insert(0, self.next_head())
+    def move(self, head: Optional[Point] = None) -> None:
+        """Move one cell forward, or to ``head`` when wrapping around."""
+        self.body.insert(0, head if head is not None else self.next_head())
         if self._pending_growth:
             self._pending_growth -= 1
         else:

@@ -35,7 +35,13 @@ class Renderer:
     def draw(self, game, best):
         scr = self.stdscr
         scr.erase()
-        scr.border()
+        if game.wrap:
+            # dimmed border: the walls are not deadly in wrap mode
+            scr.attron(curses.A_DIM)
+            scr.border()
+            scr.attroff(curses.A_DIM)
+        else:
+            scr.border()
         header = f" Score: {game.score}  Best: {max(game.score, best)} "
         scr.addstr(0, 2, header, self.style(TEXT, bold=True))
         if game.food is not None:

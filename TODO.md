@@ -11,4 +11,4 @@
 - [x] Keep a high score between runs
 - [x] Difficulty levels
 - [x] Colors
-- [ ] Mode where the snake goes through the walls
+- [x] Mode where the snake goes through the walls

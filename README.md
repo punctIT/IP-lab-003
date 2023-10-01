@@ -30,10 +30,11 @@ python -m snake_game [options]
 | Option                 | Description                            |
 | ---------------------- | -------------------------------------- |
 | `-d`, `--difficulty`   | `easy`, `normal` (default) or `hard`   |
+| `--wrap`               | the snake goes through the walls       |
 | `--version`            | print the version and exit             |
 | `-h`, `--help`         | list all options                       |
 
-For example `python -m snake_game -d hard`.
+For example `python -m snake_game -d hard --wrap`.
 
 ## Controls
 

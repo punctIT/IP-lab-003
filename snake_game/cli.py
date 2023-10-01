@@ -19,6 +19,11 @@ def parse_args(argv=None):
         help="how fast the snake moves (default: %(default)s)",
     )
     parser.add_argument(
+        "--wrap",
+        action="store_true",
+        help="let the snake go through the walls",
+    )
+    parser.add_argument(
         "--version", action="version", version=f"%(prog)s {__version__}"
     )
     return parser.parse_args(argv)
@@ -26,4 +31,4 @@ def parse_args(argv=None):
 
 def main(argv=None):
     args = parse_args(argv)
-    curses.wrapper(run, config.DIFFICULTIES[args.difficulty])
+    curses.wrapper(run, config.DIFFICULTIES[args.difficulty], args.wrap)
