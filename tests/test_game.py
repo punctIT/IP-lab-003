@@ -42,6 +42,7 @@ class GameTest(unittest.TestCase):
         game.food = game.snake.next_head()
         game.step()
         self.assertEqual(game.score, config.POINTS_PER_FOOD)
+        self.assertEqual(game.eaten, 1)
         game.step()
         self.assertEqual(len(game.snake.body), config.START_LENGTH + 1)
 
@@ -54,6 +55,18 @@ class GameTest(unittest.TestCase):
         game.toggle_pause()
         game.step()
         self.assertNotEqual(game.snake.head, head)
+
+    def test_game_speeds_up_every_few_pieces_of_food(self):
+        game = make_game(tick_ms=100)
+        self.assertEqual((game.level, game.tick_ms), (1, 100))
+        game.eaten = config.SPEEDUP_EVERY
+        self.assertEqual(game.level, 2)
+        self.assertEqual(game.tick_ms, 100 - config.SPEEDUP_MS)
+
+    def test_tick_never_gets_shorter_than_the_minimum(self):
+        game = make_game(tick_ms=100)
+        game.eaten = 1000
+        self.assertEqual(game.tick_ms, config.MIN_TICK_MS)
 
 
 if __name__ == "__main__":

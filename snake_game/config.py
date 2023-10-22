@@ -7,6 +7,12 @@ DIFFICULTIES = {
     "hard": 70,
 }
 
+# The game gets SPEEDUP_MS faster every SPEEDUP_EVERY pieces of food,
+# but a tick never gets shorter than MIN_TICK_MS.
+SPEEDUP_EVERY = 5
+SPEEDUP_MS = 10
+MIN_TICK_MS = 40
+
 # Length of the snake at the start of a round.
 START_LENGTH = 3
 

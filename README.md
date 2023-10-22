@@ -4,7 +4,8 @@ A small Snake game that runs in the terminal, written in Python with
 `curses`.
 
 Eat the food (`*`) to grow. Hitting a wall or your own tail ends the
-game.
+game. Every 5 pieces of food the level goes up and the snake gets
+faster.
 
 ## Requirements
 

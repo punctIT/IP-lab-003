@@ -18,11 +18,13 @@ KEY_TO_DIR = {
 }
 
 
-def play_round(stdscr, renderer, best, wrap):
+def play_round(stdscr, renderer, best, tick_ms, wrap):
     """Play a single round. Return the score, or None if the player quit."""
     height, width = stdscr.getmaxyx()
-    game = Game(height, width, wrap=wrap)
+    game = Game(height, width, tick_ms=tick_ms, wrap=wrap)
     while True:
+        # the delay shrinks as the level goes up
+        stdscr.timeout(game.tick_ms)
         key = stdscr.getch()
         if key == config.KEY_QUIT:
             return None
@@ -52,8 +54,7 @@ def run(stdscr, tick_ms, wrap=False):
     renderer = Renderer(stdscr)
     best = highscore.load()
     while True:
-        stdscr.timeout(tick_ms)
-        score = play_round(stdscr, renderer, best, wrap)
+        score = play_round(stdscr, renderer, best, tick_ms, wrap)
         if score is None:
             return
         new_record = score > best
