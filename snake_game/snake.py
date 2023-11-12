@@ -17,6 +17,7 @@ def add(a: Point, b: Point) -> Point:
 class Snake:
     def __init__(self, head: Point, length: int = 3, direction: Point = RIGHT) -> None:
         self.direction = direction
+        self.last_move = direction
         # build the body behind the head, opposite to the direction
         self.body: List[Point] = [
             (head[0] - direction[0] * i, head[1] - direction[1] * i)
@@ -29,8 +30,14 @@ class Snake:
         return self.body[0]
 
     def turn(self, direction: Point) -> None:
-        """Change direction, ignoring a turn straight back into the body."""
-        if add(direction, self.direction) != (0, 0):
+        """Change direction, ignoring a turn straight back into the body.
+
+        Reversals are checked against the direction of the last *move*,
+        not the last accepted turn: otherwise pressing up and then left
+        within one tick while moving right points the snake back into
+        its own neck.
+        """
+        if add(direction, self.last_move) != (0, 0):
             self.direction = direction
 
     def next_head(self) -> Point:
@@ -39,6 +46,7 @@ class Snake:
     def move(self, head: Optional[Point] = None) -> None:
         """Move one cell forward, or to ``head`` when wrapping around."""
         self.body.insert(0, head if head is not None else self.next_head())
+        self.last_move = self.direction
         if self._pending_growth:
             self._pending_growth -= 1
         else:

@@ -25,6 +25,23 @@ class SnakeTest(unittest.TestCase):
         snake.turn(LEFT)
         self.assertEqual(snake.direction, RIGHT)
 
+    def test_two_quick_turns_cannot_reverse_the_snake(self):
+        # regression: UP then LEFT in the same tick while moving RIGHT
+        snake = Snake((5, 5), direction=RIGHT)
+        snake.turn(UP)
+        snake.turn(LEFT)
+        snake.move()
+        self.assertEqual(snake.head, (4, 5))
+        self.assertFalse(snake.hits_itself())
+
+    def test_turn_back_is_allowed_after_moving(self):
+        snake = Snake((5, 5), direction=RIGHT)
+        snake.turn(UP)
+        snake.move()
+        snake.turn(LEFT)
+        snake.move()
+        self.assertEqual(snake.head, (4, 4))
+
     def test_grow_adds_one_segment_on_the_next_move(self):
         snake = Snake((5, 5), length=3)
         snake.grow()
