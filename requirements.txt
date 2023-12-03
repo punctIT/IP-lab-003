@@ -1,2 +1,0 @@
-# Python for Windows does not ship the curses module.
-windows-curses>=2.3; sys_platform == "win32"

@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "snake-cli"
+dynamic = ["version"]
+description = "Snake in your terminal, written in Python with curses."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.8"
+authors = [{ name = "punctIT" }]
+dependencies = [
+    # Python for Windows does not ship the curses module.
+    "windows-curses>=2.3; sys_platform == 'win32'",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console :: Curses",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Games/Entertainment :: Arcade",
+]
+
+[project.scripts]
+snake = "snake_game.cli:main"
+
+[tool.setuptools]
+packages = ["snake_game"]
+
+[tool.setuptools.dynamic]
+version = { attr = "snake_game.__version__" }

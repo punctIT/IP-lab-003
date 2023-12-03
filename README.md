@@ -7,26 +7,25 @@ Eat the food (`*`) to grow. Hitting a wall or your own tail ends the
 game. Every 5 pieces of food the level goes up and the snake gets
 faster.
 
-## Requirements
+## Installation
 
-- Python 3.8 or newer
-- on Windows, the `windows-curses` package (Python for Windows does
-  not include `curses`)
+Requires Python 3.8 or newer. From the root of the repository:
 
 ```
-pip install -r requirements.txt
+pip install .
 ```
 
-On Linux and macOS the command above installs nothing, `curses` is
-already part of Python.
+On Windows this also installs `windows-curses`, because Python for
+Windows does not include `curses`.
 
 ## Running
 
-From the root of the repository:
+```
+snake [options]
+```
 
-```
-python -m snake_game [options]
-```
+From the root of the repository `python -m snake_game [options]`
+works as well.
 
 | Option                 | Description                            |
 | ---------------------- | -------------------------------------- |
@@ -35,7 +34,7 @@ python -m snake_game [options]
 | `--version`            | print the version and exit             |
 | `-h`, `--help`         | list all options                       |
 
-For example `python -m snake_game -d hard --wrap`.
+For example `snake -d hard --wrap`.
 
 ## Controls
 
